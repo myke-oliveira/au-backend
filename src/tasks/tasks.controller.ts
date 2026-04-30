@@ -1,8 +1,8 @@
-import { Controller, Get, Patch, Put } from '@nestjs/common';
+import { Controller, Get, Patch, Post } from '@nestjs/common';
 
 @Controller('tasks')
 export class TasksController {
-    @Put()
+    @Post()
     createTask() {
         return 'This action adds a new task';
     }
