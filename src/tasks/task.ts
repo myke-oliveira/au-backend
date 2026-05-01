@@ -11,6 +11,6 @@ export class Task {
         this.id = randomUUID();
         this.title = title;
         this.description = description;
-        this.status = "todo";
+        this.status = TaskStatus.TODO;
     }
 }

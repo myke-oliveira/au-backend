@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
+import { TaskStatus } from '../tasks/task-status';
 import { GetTasksDashboardUseCaseService } from './get-tasks-dashboard-use-case.service';
 
 describe('GetTasksDashboardUseCaseService', () => {
@@ -53,9 +54,9 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should count tasks correctly by status', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'in-progress' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.IN_PROGRESS },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -70,10 +71,10 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should calculate concluded percentage correctly', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
-        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.TODO },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.DONE },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -87,9 +88,9 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should return 100% concluded when all tasks are done', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'done' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.DONE },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.DONE },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -103,8 +104,8 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should return 0% concluded when no tasks are done', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'in-progress' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.IN_PROGRESS },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -117,12 +118,12 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should handle mixed task statuses with proper counting', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'todo' },
-        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'in-progress' },
-        { id: '5', title: 'Task 5', description: 'Desc 5', status: 'in-progress' },
-        { id: '6', title: 'Task 6', description: 'Desc 6', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.TODO },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.TODO },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: TaskStatus.IN_PROGRESS },
+        { id: '5', title: 'Task 5', description: 'Desc 5', status: TaskStatus.IN_PROGRESS },
+        { id: '6', title: 'Task 6', description: 'Desc 6', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -154,7 +155,7 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should return dashboard object with all required properties', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -170,7 +171,7 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should have correct data types for dashboard properties', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -186,9 +187,9 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should handle percentage calculation with decimal values', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'todo' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.DONE },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.TODO },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.TODO },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -202,12 +203,12 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should handle multiple consecutive dashboard queries', async () => {
       const mockTasks1: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.DONE },
       ];
 
       const mockTasks2: Task[] = [
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.TODO },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany')
@@ -226,11 +227,11 @@ describe('GetTasksDashboardUseCaseService', () => {
 
     it('should correctly sum tasks with one status having multiple items', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'in-progress' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'in-progress' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'in-progress' },
-        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'in-progress' },
-        { id: '5', title: 'Task 5', description: 'Desc 5', status: 'in-progress' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.IN_PROGRESS },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.IN_PROGRESS },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.IN_PROGRESS },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: TaskStatus.IN_PROGRESS },
+        { id: '5', title: 'Task 5', description: 'Desc 5', status: TaskStatus.IN_PROGRESS },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);

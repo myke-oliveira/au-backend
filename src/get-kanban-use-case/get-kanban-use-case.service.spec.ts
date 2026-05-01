@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
+import { TaskStatus } from '../tasks/task-status';
 import { GetKanbanUseCaseService } from './get-kanban-use-case.service';
 
 describe('GetKanbanUseCaseService', () => {
@@ -54,19 +55,19 @@ describe('GetKanbanUseCaseService', () => {
           id: '1',
           title: 'Task 1',
           description: 'Description 1',
-          status: 'todo',
+          status: TaskStatus.TODO,
         },
         {
           id: '2',
           title: 'Task 2',
           description: 'Description 2',
-          status: 'in-progress',
+          status: TaskStatus.IN_PROGRESS,
         },
         {
           id: '3',
           title: 'Task 3',
           description: 'Description 3',
-          status: 'done',
+          status: TaskStatus.DONE,
         },
       ];
 
@@ -88,19 +89,19 @@ describe('GetKanbanUseCaseService', () => {
           id: '1',
           title: 'Task 1',
           description: 'Description 1',
-          status: 'todo',
+          status: TaskStatus.TODO,
         },
         {
           id: '2',
           title: 'Task 2',
           description: 'Description 2',
-          status: 'todo',
+          status: TaskStatus.TODO,
         },
         {
           id: '3',
           title: 'Task 3',
           description: 'Description 3',
-          status: 'todo',
+          status: TaskStatus.TODO,
         },
       ];
 
@@ -117,7 +118,7 @@ describe('GetKanbanUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174000',
         title: 'Test Task',
         description: 'Test Description',
-        status: 'in-progress',
+        status: TaskStatus.IN_PROGRESS,
       };
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce([mockTask]);
@@ -133,12 +134,12 @@ describe('GetKanbanUseCaseService', () => {
 
     it('should handle tasks with mixed statuses', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'in-progress' },
-        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'done' },
-        { id: '5', title: 'Task 5', description: 'Desc 5', status: 'done' },
-        { id: '6', title: 'Task 6', description: 'Desc 6', status: 'done' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.TODO },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.IN_PROGRESS },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: TaskStatus.DONE },
+        { id: '5', title: 'Task 5', description: 'Desc 5', status: TaskStatus.DONE },
+        { id: '6', title: 'Task 6', description: 'Desc 6', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -168,7 +169,7 @@ describe('GetKanbanUseCaseService', () => {
 
     it('should return an object as kanban board', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -182,9 +183,9 @@ describe('GetKanbanUseCaseService', () => {
 
     it('should preserve task order within each status group', async () => {
       const mockTasks: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
-        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'todo' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.TODO },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: TaskStatus.TODO },
       ];
 
       jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
@@ -198,11 +199,11 @@ describe('GetKanbanUseCaseService', () => {
 
     it('should handle multiple consecutive kanban queries', async () => {
       const mockTasks1: Task[] = [
-        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: TaskStatus.TODO },
       ];
 
       const mockTasks2: Task[] = [
-        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'done' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: TaskStatus.DONE },
       ];
 
       jest.spyOn(tasksRepository, 'findMany')

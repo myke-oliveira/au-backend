@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
+import { TaskStatus } from '../tasks/task-status';
 import { CreateTasksUseCaseService } from './create-tasks-use-case.service';
 
 describe('CreateTasksUseCaseService', () => {
@@ -49,7 +50,7 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174000',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create').mockResolvedValueOnce(mockTask);
@@ -71,7 +72,7 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174001',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create').mockResolvedValueOnce(mockTask);
@@ -92,7 +93,7 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174002',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create').mockResolvedValueOnce(mockTask);
@@ -113,14 +114,14 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174003',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create').mockResolvedValueOnce(mockTask);
 
       const result = await service.execute(input);
 
-      expect(result.status).toBe('todo');
+      expect(result.status).toBe(TaskStatus.TODO);
     });
 
     it('should throw an error if tasksRepository.create fails', async () => {
@@ -145,7 +146,7 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174004',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create').mockResolvedValueOnce(mockTask);
@@ -155,7 +156,7 @@ describe('CreateTasksUseCaseService', () => {
       const callArg = (tasksRepository.create as any).mock.calls[0][0];
       expect(callArg.title).toBe(input.title);
       expect(callArg.description).toBe(input.description);
-      expect(callArg.status).toBe('todo');
+      expect(callArg.status).toBe(TaskStatus.TODO);
     });
 
     it('should handle multiple consecutive task creations', async () => {
@@ -173,14 +174,14 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174005',
         title: input1.title,
         description: input1.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const mockTask2: Task = {
         id: '123e4567-e89b-12d3-a456-426614174006',
         title: input2.title,
         description: input2.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create')
@@ -205,7 +206,7 @@ describe('CreateTasksUseCaseService', () => {
         id: '123e4567-e89b-12d3-a456-426614174007',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'create').mockResolvedValueOnce(mockTask);
@@ -214,7 +215,7 @@ describe('CreateTasksUseCaseService', () => {
 
       expect(result).toEqual(mockTask);
       expect(result.id).toBeDefined();
-      expect(result.status).toBe('todo');
+      expect(result.status).toBe(TaskStatus.TODO);
     });
   });
 });

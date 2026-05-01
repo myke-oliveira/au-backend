@@ -1,9 +1,10 @@
-import { beforeEach, describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CreateTasksUseCaseService } from '../create-tasks-use-case/create-tasks-use-case.service';
 import { GetKanbanUseCaseService } from '../get-kanban-use-case/get-kanban-use-case.service';
 import { GetTasksDashboardUseCaseService } from '../get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
 import { UpdateTaskUseCaseService } from '../update-task-use-case/update-task-use-case.service';
+import { TaskStatus } from './task-status';
 import { TasksController } from './tasks.controller';
 
 describe('TasksController', () => {
@@ -74,7 +75,7 @@ describe('TasksController', () => {
         id: '1',
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       });
 
       await controller.createTask(input);
@@ -142,7 +143,7 @@ describe('TasksController', () => {
   describe('updateTask', () => {
     it('should call updateTaskUseCaseService.execute with id, title, description, and status', async () => {
       const id = '123';
-      const input = { title: 'Updated Task', description: 'Updated Description', status: 'in-progress' as const };
+      const input = { title: 'Updated Task', description: 'Updated Description', status: TaskStatus.IN_PROGRESS };
       const updatedTask = {
         id,
         title: input.title,
@@ -169,7 +170,7 @@ describe('TasksController', () => {
         id,
         title: input.title,
         description: input.description,
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(updateTaskUseCaseService, 'execute').mockResolvedValueOnce(updatedTask);
@@ -186,7 +187,7 @@ describe('TasksController', () => {
         id,
         title: 'New Title',
         description: 'Original Description',
-        status: 'done',
+        status: TaskStatus.DONE,
       };
 
       jest.spyOn(updateTaskUseCaseService, 'execute').mockResolvedValueOnce(updatedTask);

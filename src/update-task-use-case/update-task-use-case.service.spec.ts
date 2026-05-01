@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
+import { TaskStatus } from '../tasks/task-status';
 import { UpdateTaskUseCaseService } from './update-task-use-case.service';
 
 describe('UpdateTaskUseCaseService', () => {
@@ -44,21 +45,21 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Old Task',
         description: 'Old Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateInput = {
         id: '123',
         title: 'New Task',
         description: 'New Description',
-        status: 'in-progress' as const,
+        status: TaskStatus.IN_PROGRESS,
       };
 
       const updatedTask: Task = {
         id: '123',
         title: 'New Task',
         description: 'New Description',
-        status: 'in-progress',
+        status: TaskStatus.IN_PROGRESS,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -69,7 +70,7 @@ describe('UpdateTaskUseCaseService', () => {
       expect(result).toEqual(updatedTask);
       expect(result.title).toBe('New Task');
       expect(result.description).toBe('New Description');
-      expect(result.status).toBe('in-progress');
+      expect(result.status).toBe(TaskStatus.IN_PROGRESS);
     });
 
     it('should update only the title while preserving other fields', async () => {
@@ -77,7 +78,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Old Task',
         description: 'Original Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateInput = {
@@ -89,7 +90,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'New Task',
         description: 'Original Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -99,7 +100,7 @@ describe('UpdateTaskUseCaseService', () => {
 
       expect(result.title).toBe('New Task');
       expect(result.description).toBe('Original Description');
-      expect(result.status).toBe('todo');
+      expect(result.status).toBe(TaskStatus.TODO);
     });
 
     it('should update only the description while preserving other fields', async () => {
@@ -107,7 +108,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '456',
         title: 'Original Task',
         description: 'Old Description',
-        status: 'done',
+        status: TaskStatus.DONE,
       };
 
       const updateInput = {
@@ -119,7 +120,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '456',
         title: 'Original Task',
         description: 'New Description',
-        status: 'done',
+        status: TaskStatus.DONE,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -129,7 +130,7 @@ describe('UpdateTaskUseCaseService', () => {
 
       expect(result.title).toBe('Original Task');
       expect(result.description).toBe('New Description');
-      expect(result.status).toBe('done');
+      expect(result.status).toBe(TaskStatus.DONE);
     });
 
     it('should update only the status while preserving other fields', async () => {
@@ -137,19 +138,19 @@ describe('UpdateTaskUseCaseService', () => {
         id: '789',
         title: 'Task',
         description: 'Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateInput = {
         id: '789',
-        status: 'in-progress' as const,
+        status: TaskStatus.IN_PROGRESS,
       };
 
       const updatedTask: Task = {
         id: '789',
         title: 'Task',
         description: 'Description',
-        status: 'in-progress',
+        status: TaskStatus.IN_PROGRESS,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -159,7 +160,7 @@ describe('UpdateTaskUseCaseService', () => {
 
       expect(result.title).toBe('Task');
       expect(result.description).toBe('Description');
-      expect(result.status).toBe('in-progress');
+      expect(result.status).toBe(TaskStatus.IN_PROGRESS);
     });
 
     it('should throw an error when task is not found', async () => {
@@ -178,7 +179,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Task',
         description: 'Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateInput = {
@@ -200,7 +201,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Old',
         description: 'Old Desc',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateInput = {
@@ -213,7 +214,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'New',
         description: 'New Desc',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -226,7 +227,7 @@ describe('UpdateTaskUseCaseService', () => {
         expect.objectContaining({
           title: 'New',
           description: 'New Desc',
-          status: 'todo',
+          status: TaskStatus.TODO,
         })
       );
     });
@@ -236,28 +237,28 @@ describe('UpdateTaskUseCaseService', () => {
         id: '1',
         title: 'Task 1',
         description: 'Desc 1',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const existingTask2: Task = {
         id: '2',
         title: 'Task 2',
         description: 'Desc 2',
-        status: 'in-progress',
+        status: TaskStatus.IN_PROGRESS,
       };
 
       const updatedTask1: Task = {
         id: '1',
         title: 'Updated Task 1',
         description: 'Desc 1',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updatedTask2: Task = {
         id: '2',
         title: 'Task 2',
         description: 'Updated Desc 2',
-        status: 'in-progress',
+        status: TaskStatus.IN_PROGRESS,
       };
 
       jest.spyOn(tasksRepository, 'findOne')
@@ -282,7 +283,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Task',
         description: 'Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateInput = {
@@ -299,7 +300,7 @@ describe('UpdateTaskUseCaseService', () => {
         expect.objectContaining({
           title: 'Task',
           description: 'Description',
-          status: 'todo',
+          status: TaskStatus.TODO,
         })
       );
     });
@@ -309,14 +310,14 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Old',
         description: 'Old',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updatedTask: Task = {
         id: '123',
         title: 'New',
         description: 'New',
-        status: 'done',
+        status: TaskStatus.DONE,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -326,7 +327,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'New',
         description: 'New',
-        status: 'done',
+        status: TaskStatus.DONE,
       });
 
       expect(result).toEqual(updatedTask);
@@ -338,14 +339,14 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Task',
         description: 'Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updatedTask: Task = {
         id: '123',
         title: 'Task',
         description: 'Description',
-        status: 'done',
+        status: TaskStatus.DONE,
       };
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
@@ -353,7 +354,7 @@ describe('UpdateTaskUseCaseService', () => {
 
       const result = await service.execute({
         id: '123',
-        status: 'done' as const,
+        status: TaskStatus.DONE,
       });
 
       expect(result.status).toBe('done');
@@ -364,7 +365,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Old',
         description: 'Old',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updatedTask: Task = {
@@ -389,7 +390,7 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
         title: 'Task',
         description: 'Description',
-        status: 'todo',
+        status: TaskStatus.TODO,
       };
 
       const updateError = new Error('Database update error');
