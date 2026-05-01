@@ -1,13 +1,15 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
+import { ChangeTaskStatusUseCaseService } from './change-task-status-use-case/change-task-status-use-case.service';
 import { CreateTasksUseCaseService } from './create-tasks-use-case/create-tasks-use-case.service';
 import { GetKanbanUseCaseService } from './get-kanban-use-case/get-kanban-use-case.service';
 import { GetTasksDashboardUseCaseService } from './get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
 import { HealthService } from './health.service';
+import { TasksHistoriesRepositoryInMemory } from './repositories/tasks-histories-repository-in-memory';
+import { TasksHistoriesRepository } from './repositories/tasks-histories-repositoy';
 import { TasksRepository } from './repositories/tasks-repository';
 import { TasksRepositoryInMemory } from './repositories/tasks-repository-in-memory';
 import { TasksController } from './tasks/tasks.controller';
-import { UpdateTaskUseCaseService } from './update-task-use-case/update-task-use-case.service';
 
 @Module({
   imports: [],
@@ -19,7 +21,8 @@ import { UpdateTaskUseCaseService } from './update-task-use-case/update-task-use
     { provide: TasksRepository, useClass: TasksRepositoryInMemory },
     GetKanbanUseCaseService,
     GetTasksDashboardUseCaseService,
-    UpdateTaskUseCaseService,
+    ChangeTaskStatusUseCaseService,
+    { provide: TasksHistoriesRepository, useClass: TasksHistoriesRepositoryInMemory },
   ],
 })
-export class AppModule {}
+export class AppModule { }

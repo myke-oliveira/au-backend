@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
+import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
 import { TaskStatus } from '../tasks/task-status';
-import { UpdateTaskUseCaseService } from './update-task-use-case.service';
+import { ChangeTaskStatusUseCaseService } from './change-task-status-use-case.service';
 
-describe('UpdateTaskUseCaseService', () => {
-  let service: UpdateTaskUseCaseService;
+describe('ChangeTaskStatusUseCaseService', () => {
+  let service: ChangeTaskStatusUseCaseService;
   let tasksRepository: TasksRepository;
 
   beforeEach(async () => {
@@ -18,17 +19,29 @@ describe('UpdateTaskUseCaseService', () => {
       delete: jest.fn(),
     };
 
+    const mockTasksHistoriesRepository = {
+      create: jest.fn(),
+      findOne: jest.fn(),
+      findMany: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        UpdateTaskUseCaseService,
+        ChangeTaskStatusUseCaseService,
         {
           provide: TasksRepository,
           useValue: mockTasksRepository,
         },
+        {
+          provide: TasksHistoriesRepository,
+          useValue: mockTasksHistoriesRepository,
+        }
       ],
     }).compile();
 
-    service = module.get<UpdateTaskUseCaseService>(UpdateTaskUseCaseService);
+    service = module.get<ChangeTaskStatusUseCaseService>(ChangeTaskStatusUseCaseService);
     tasksRepository = module.get<TasksRepository>(TasksRepository);
   });
 
@@ -239,8 +252,6 @@ describe('UpdateTaskUseCaseService', () => {
       expect(tasksRepository.update).toHaveBeenCalledWith(
         '123',
         expect.objectContaining({
-          title: 'New',
-          description: 'New Desc',
           status: TaskStatus.TODO,
         }),
       );
@@ -322,8 +333,6 @@ describe('UpdateTaskUseCaseService', () => {
       expect(tasksRepository.update).toHaveBeenCalledWith(
         '123',
         expect.objectContaining({
-          title: 'Task',
-          description: 'Description',
           status: TaskStatus.TODO,
         }),
       );

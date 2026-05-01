@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
+import { ChangeTaskStatusUseCaseService } from '../change-task-status-use-case/change-task-status-use-case.service';
 import { CreateTasksUseCaseService } from '../create-tasks-use-case/create-tasks-use-case.service';
 import { GetKanbanUseCaseService } from '../get-kanban-use-case/get-kanban-use-case.service';
 import { GetTasksDashboardUseCaseService } from '../get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
-import { UpdateTaskUseCaseService } from '../update-task-use-case/update-task-use-case.service';
 import { TaskStatus } from './task-status';
 import { TasksController } from './tasks.controller';
 
@@ -12,7 +12,7 @@ describe('TasksController', () => {
   let createTasksUseCaseService: CreateTasksUseCaseService;
   let getKanbanUseCaseService: GetKanbanUseCaseService;
   let getTasksDashboardUseCaseService: GetTasksDashboardUseCaseService;
-  let updateTaskUseCaseService: UpdateTaskUseCaseService;
+  let changeTaskStatusUseCaseService: ChangeTaskStatusUseCaseService;
 
   beforeEach(async () => {
     const mockCreateTasksUseCaseService = {
@@ -27,7 +27,7 @@ describe('TasksController', () => {
       execute: jest.fn(),
     };
 
-    const mockUpdateTaskUseCaseService = {
+    const mockChangeTaskStatusUseCaseService = {
       execute: jest.fn(),
     };
 
@@ -47,8 +47,8 @@ describe('TasksController', () => {
           useValue: mockGetTasksDashboardUseCaseService,
         },
         {
-          provide: UpdateTaskUseCaseService,
-          useValue: mockUpdateTaskUseCaseService,
+          provide: ChangeTaskStatusUseCaseService,
+          useValue: mockChangeTaskStatusUseCaseService,
         },
       ],
     }).compile();
@@ -64,8 +64,8 @@ describe('TasksController', () => {
       module.get<GetTasksDashboardUseCaseService>(
         GetTasksDashboardUseCaseService,
       );
-    updateTaskUseCaseService = module.get<UpdateTaskUseCaseService>(
-      UpdateTaskUseCaseService,
+    changeTaskStatusUseCaseService = module.get<ChangeTaskStatusUseCaseService>(
+      ChangeTaskStatusUseCaseService,
     );
   });
 
@@ -74,7 +74,7 @@ describe('TasksController', () => {
     expect(createTasksUseCaseService).toBeDefined();
     expect(getKanbanUseCaseService).toBeDefined();
     expect(getTasksDashboardUseCaseService).toBeDefined();
-    expect(updateTaskUseCaseService).toBeDefined();
+    expect(changeTaskStatusUseCaseService).toBeDefined();
   });
 
   describe('createTask', () => {
@@ -160,7 +160,7 @@ describe('TasksController', () => {
   });
 
   describe('updateTask', () => {
-    it('should call updateTaskUseCaseService.execute with id, title, description, and status', async () => {
+    it('should call changeTaskStatusUseCaseService.execute with id, title, description, and status', async () => {
       const id = '123';
       const input = {
         title: 'Updated Task',
@@ -175,12 +175,12 @@ describe('TasksController', () => {
       };
 
       jest
-        .spyOn(updateTaskUseCaseService, 'execute')
+        .spyOn(changeTaskStatusUseCaseService, 'execute')
         .mockResolvedValueOnce(updatedTask);
 
       await controller.updateTask(id, input);
 
-      expect(updateTaskUseCaseService.execute).toHaveBeenCalledWith({
+      expect(changeTaskStatusUseCaseService.execute).toHaveBeenCalledWith({
         id,
         title: input.title,
         description: input.description,
@@ -202,7 +202,7 @@ describe('TasksController', () => {
       };
 
       jest
-        .spyOn(updateTaskUseCaseService, 'execute')
+        .spyOn(changeTaskStatusUseCaseService, 'execute')
         .mockResolvedValueOnce(updatedTask);
 
       const result = await controller.updateTask(id, input);
@@ -221,12 +221,12 @@ describe('TasksController', () => {
       };
 
       jest
-        .spyOn(updateTaskUseCaseService, 'execute')
+        .spyOn(changeTaskStatusUseCaseService, 'execute')
         .mockResolvedValueOnce(updatedTask);
 
       await controller.updateTask(id, input);
 
-      expect(updateTaskUseCaseService.execute).toHaveBeenCalledWith({
+      expect(changeTaskStatusUseCaseService.execute).toHaveBeenCalledWith({
         id,
         title: 'New Title',
         description: undefined,

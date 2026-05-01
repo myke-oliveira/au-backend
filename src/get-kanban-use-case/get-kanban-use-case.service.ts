@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { TasksRepository } from '../repositories/tasks-repository';
+import { TaskStatus } from '../tasks/task-status';
 
 @Injectable()
 export class GetKanbanUseCaseService {
-  constructor(private readonly tasksRepository: TasksRepository) {}
+  constructor(private readonly tasksRepository: TasksRepository) { }
 
   async execute() {
     // This is where you would implement the logic to get the kanban board data
@@ -12,10 +13,11 @@ export class GetKanbanUseCaseService {
 
     const kanbanBoard = {};
 
+    for (const status of Object.values(TaskStatus)) {
+      kanbanBoard[status.toString()] = [];
+    }
+
     tasks.forEach((task) => {
-      if (!kanbanBoard[task.status]) {
-        kanbanBoard[task.status] = [];
-      }
       kanbanBoard[task.status].push(task);
     });
 
