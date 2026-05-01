@@ -54,10 +54,19 @@ describe('TasksController', () => {
     }).compile();
 
     controller = module.get<TasksController>(TasksController);
-    createTasksUseCaseService = module.get<CreateTasksUseCaseService>(CreateTasksUseCaseService);
-    getKanbanUseCaseService = module.get<GetKanbanUseCaseService>(GetKanbanUseCaseService);
-    getTasksDashboardUseCaseService = module.get<GetTasksDashboardUseCaseService>(GetTasksDashboardUseCaseService);
-    updateTaskUseCaseService = module.get<UpdateTaskUseCaseService>(UpdateTaskUseCaseService);
+    createTasksUseCaseService = module.get<CreateTasksUseCaseService>(
+      CreateTasksUseCaseService,
+    );
+    getKanbanUseCaseService = module.get<GetKanbanUseCaseService>(
+      GetKanbanUseCaseService,
+    );
+    getTasksDashboardUseCaseService =
+      module.get<GetTasksDashboardUseCaseService>(
+        GetTasksDashboardUseCaseService,
+      );
+    updateTaskUseCaseService = module.get<UpdateTaskUseCaseService>(
+      UpdateTaskUseCaseService,
+    );
   });
 
   it('should be defined', () => {
@@ -87,7 +96,9 @@ describe('TasksController', () => {
   describe('getKanbanBoard', () => {
     it('should call getKanbanUseCaseService.execute', async () => {
       const mockKanbanBoard = { todo: [], 'in-progress': [], done: [] };
-      jest.spyOn(getKanbanUseCaseService, 'execute').mockResolvedValueOnce(mockKanbanBoard);
+      jest
+        .spyOn(getKanbanUseCaseService, 'execute')
+        .mockResolvedValueOnce(mockKanbanBoard);
 
       await controller.getKanbanBoard();
 
@@ -96,11 +107,15 @@ describe('TasksController', () => {
 
     it('should return the kanban board data', async () => {
       const mockKanbanBoard = {
-        todo: [{ id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' }],
+        todo: [
+          { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        ],
         'in-progress': [],
         done: [],
       };
-      jest.spyOn(getKanbanUseCaseService, 'execute').mockResolvedValueOnce(mockKanbanBoard);
+      jest
+        .spyOn(getKanbanUseCaseService, 'execute')
+        .mockResolvedValueOnce(mockKanbanBoard);
 
       const result = await controller.getKanbanBoard();
 
@@ -117,7 +132,9 @@ describe('TasksController', () => {
         done: 0,
         concludedPercentage: 0,
       };
-      jest.spyOn(getTasksDashboardUseCaseService, 'execute').mockResolvedValueOnce(mockDashboard);
+      jest
+        .spyOn(getTasksDashboardUseCaseService, 'execute')
+        .mockResolvedValueOnce(mockDashboard);
 
       await controller.getDashboard();
 
@@ -132,7 +149,9 @@ describe('TasksController', () => {
         done: 1,
         concludedPercentage: 20,
       };
-      jest.spyOn(getTasksDashboardUseCaseService, 'execute').mockResolvedValueOnce(mockDashboard);
+      jest
+        .spyOn(getTasksDashboardUseCaseService, 'execute')
+        .mockResolvedValueOnce(mockDashboard);
 
       const result = await controller.getDashboard();
 
@@ -143,7 +162,11 @@ describe('TasksController', () => {
   describe('updateTask', () => {
     it('should call updateTaskUseCaseService.execute with id, title, description, and status', async () => {
       const id = '123';
-      const input = { title: 'Updated Task', description: 'Updated Description', status: TaskStatus.IN_PROGRESS };
+      const input = {
+        title: 'Updated Task',
+        description: 'Updated Description',
+        status: TaskStatus.IN_PROGRESS,
+      };
       const updatedTask = {
         id,
         title: input.title,
@@ -151,7 +174,9 @@ describe('TasksController', () => {
         status: input.status,
       };
 
-      jest.spyOn(updateTaskUseCaseService, 'execute').mockResolvedValueOnce(updatedTask);
+      jest
+        .spyOn(updateTaskUseCaseService, 'execute')
+        .mockResolvedValueOnce(updatedTask);
 
       await controller.updateTask(id, input);
 
@@ -165,7 +190,10 @@ describe('TasksController', () => {
 
     it('should return the updated task data', async () => {
       const id = '123';
-      const input = { title: 'Updated Task', description: 'Updated Description' };
+      const input = {
+        title: 'Updated Task',
+        description: 'Updated Description',
+      };
       const updatedTask = {
         id,
         title: input.title,
@@ -173,7 +201,9 @@ describe('TasksController', () => {
         status: TaskStatus.TODO,
       };
 
-      jest.spyOn(updateTaskUseCaseService, 'execute').mockResolvedValueOnce(updatedTask);
+      jest
+        .spyOn(updateTaskUseCaseService, 'execute')
+        .mockResolvedValueOnce(updatedTask);
 
       const result = await controller.updateTask(id, input);
 
@@ -190,7 +220,9 @@ describe('TasksController', () => {
         status: TaskStatus.DONE,
       };
 
-      jest.spyOn(updateTaskUseCaseService, 'execute').mockResolvedValueOnce(updatedTask);
+      jest
+        .spyOn(updateTaskUseCaseService, 'execute')
+        .mockResolvedValueOnce(updatedTask);
 
       await controller.updateTask(id, input);
 

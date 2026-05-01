@@ -62,7 +62,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.IN_PROGRESS,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       const result = await service.execute(updateInput);
@@ -93,7 +95,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.TODO,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       const result = await service.execute(updateInput);
@@ -123,7 +127,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.DONE,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       const result = await service.execute(updateInput);
@@ -153,7 +159,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.IN_PROGRESS,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       const result = await service.execute(updateInput);
@@ -171,7 +179,9 @@ describe('UpdateTaskUseCaseService', () => {
 
       jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(undefined);
 
-      await expect(service.execute(updateInput)).rejects.toThrow('Task not found');
+      await expect(service.execute(updateInput)).rejects.toThrow(
+        'Task not found',
+      );
     });
 
     it('should call findOne with the task id', async () => {
@@ -187,7 +197,9 @@ describe('UpdateTaskUseCaseService', () => {
         title: 'New Title',
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(existingTask);
 
       await service.execute(updateInput);
@@ -217,7 +229,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.TODO,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       await service.execute(updateInput);
@@ -228,7 +242,7 @@ describe('UpdateTaskUseCaseService', () => {
           title: 'New',
           description: 'New Desc',
           status: TaskStatus.TODO,
-        })
+        }),
       );
     });
 
@@ -261,16 +275,24 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.IN_PROGRESS,
       };
 
-      jest.spyOn(tasksRepository, 'findOne')
+      jest
+        .spyOn(tasksRepository, 'findOne')
         .mockResolvedValueOnce(existingTask1)
         .mockResolvedValueOnce(existingTask2);
 
-      jest.spyOn(tasksRepository, 'update')
+      jest
+        .spyOn(tasksRepository, 'update')
         .mockResolvedValueOnce(updatedTask1)
         .mockResolvedValueOnce(updatedTask2);
 
-      const result1 = await service.execute({ id: '1', title: 'Updated Task 1' });
-      const result2 = await service.execute({ id: '2', description: 'Updated Desc 2' });
+      const result1 = await service.execute({
+        id: '1',
+        title: 'Updated Task 1',
+      });
+      const result2 = await service.execute({
+        id: '2',
+        description: 'Updated Desc 2',
+      });
 
       expect(result1.title).toBe('Updated Task 1');
       expect(result2.description).toBe('Updated Desc 2');
@@ -290,7 +312,9 @@ describe('UpdateTaskUseCaseService', () => {
         id: '123',
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(existingTask);
 
       await service.execute(updateInput);
@@ -301,7 +325,7 @@ describe('UpdateTaskUseCaseService', () => {
           title: 'Task',
           description: 'Description',
           status: TaskStatus.TODO,
-        })
+        }),
       );
     });
 
@@ -320,7 +344,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.DONE,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       const result = await service.execute({
@@ -349,7 +375,9 @@ describe('UpdateTaskUseCaseService', () => {
         status: TaskStatus.DONE,
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       const result = await service.execute({
@@ -373,7 +401,9 @@ describe('UpdateTaskUseCaseService', () => {
         title: 'New',
       };
 
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
 
       await service.execute({
@@ -394,14 +424,16 @@ describe('UpdateTaskUseCaseService', () => {
       };
 
       const updateError = new Error('Database update error');
-      jest.spyOn(tasksRepository, 'findOne').mockResolvedValueOnce(existingTask);
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
       jest.spyOn(tasksRepository, 'update').mockRejectedValueOnce(updateError);
 
       await expect(
         service.execute({
           id: '123',
           title: 'New Title',
-        })
+        }),
       ).rejects.toThrow('Database update error');
     });
   });

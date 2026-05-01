@@ -19,7 +19,7 @@ import { UpdateTaskUseCaseService } from './update-task-use-case/update-task-use
     { provide: TasksRepository, useClass: TasksRepositoryInMemory },
     GetKanbanUseCaseService,
     GetTasksDashboardUseCaseService,
-    UpdateTaskUseCaseService
+    UpdateTaskUseCaseService,
   ],
 })
-export class AppModule { }
+export class AppModule {}

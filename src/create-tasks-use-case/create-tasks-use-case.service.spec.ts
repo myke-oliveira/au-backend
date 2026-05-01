@@ -184,7 +184,8 @@ describe('CreateTasksUseCaseService', () => {
         status: TaskStatus.TODO,
       };
 
-      jest.spyOn(tasksRepository, 'create')
+      jest
+        .spyOn(tasksRepository, 'create')
         .mockResolvedValueOnce(mockTask1)
         .mockResolvedValueOnce(mockTask2);
 

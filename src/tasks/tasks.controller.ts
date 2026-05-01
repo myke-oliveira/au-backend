@@ -12,8 +12,8 @@ export class TasksController {
     private readonly createTasksUseCaseService: CreateTasksUseCaseService,
     private readonly getKanbanUseCaseService: GetKanbanUseCaseService,
     private readonly getTasksDashboardUseCaseService: GetTasksDashboardUseCaseService,
-    private readonly updateTaskUseCaseService: UpdateTaskUseCaseService
-  ) { }
+    private readonly updateTaskUseCaseService: UpdateTaskUseCaseService,
+  ) {}
   @Post()
   createTask(@Body() { title, description }: CreateTaskDto) {
     return this.createTasksUseCaseService.execute({ title, description });
@@ -32,7 +32,13 @@ export class TasksController {
   @Patch(':id')
   updateTask(
     @Param('id') id: string,
-    @Body() { title, description, status }: Partial<UpdateTaskDto>) {
-    return this.updateTaskUseCaseService.execute({ id, title, description, status });
+    @Body() { title, description, status }: Partial<UpdateTaskDto>,
+  ) {
+    return this.updateTaskUseCaseService.execute({
+      id,
+      title,
+      description,
+      status,
+    });
   }
 }

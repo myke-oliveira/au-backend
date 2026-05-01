@@ -18,7 +18,7 @@ describe('AppController', () => {
   describe('health', () => {
     it('should return "Hello World!"', () => {
       const response = appController.getHealthStatus();
-      expect(response).toEqual({ health: "ok" });
+      expect(response).toEqual({ health: 'ok' });
     });
   });
 });

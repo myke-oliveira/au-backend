@@ -3,9 +3,9 @@ import { HealthService } from './health.service';
 
 @Controller()
 export class AppController {
-  constructor(private readonly healthService: HealthService) { }
+  constructor(private readonly healthService: HealthService) {}
 
-  @Get("health")
+  @Get('health')
   getHealthStatus() {
     return this.healthService.getHello();
   }
