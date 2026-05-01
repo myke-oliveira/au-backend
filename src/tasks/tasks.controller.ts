@@ -1,10 +1,14 @@
 import { Body, Controller, Get, Patch, Post } from '@nestjs/common';
 import { CreateTasksUseCaseService } from '../create-tasks-use-case/create-tasks-use-case.service';
+import { GetKanbanUseCaseService } from '../get-kanban-use-case/get-kanban-use-case.service';
 import { CreateTaskDto } from './create-task.dto';
 
 @Controller('tasks')
 export class TasksController {
-    constructor(private readonly createTasksUseCaseService: CreateTasksUseCaseService) { }
+    constructor(
+        private readonly createTasksUseCaseService: CreateTasksUseCaseService,
+        private readonly getKanbanUseCaseService: GetKanbanUseCaseService
+    ) { }
     @Post()
     createTask(@Body() { title, description }: CreateTaskDto) {
         return this.createTasksUseCaseService.execute({ title, description });
@@ -12,7 +16,7 @@ export class TasksController {
 
     @Get('kanban')
     getKanbanBoard() {
-        return 'This action returns the kanban board';
+        return this.getKanbanUseCaseService.execute();
     }
 
     @Get('dashboard')
