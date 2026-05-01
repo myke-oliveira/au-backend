@@ -7,6 +7,7 @@ import { HealthService } from './health.service';
 import { TasksRepository } from './repositories/tasks-repository';
 import { TasksRepositoryInMemory } from './repositories/tasks-repository-in-memory';
 import { TasksController } from './tasks/tasks.controller';
+import { UpdateTaskUseCaseService } from './update-task-use-case/update-task-use-case.service';
 
 @Module({
   imports: [],
@@ -17,7 +18,8 @@ import { TasksController } from './tasks/tasks.controller';
     GetKanbanUseCaseService,
     { provide: TasksRepository, useClass: TasksRepositoryInMemory },
     GetKanbanUseCaseService,
-    GetTasksDashboardUseCaseService
+    GetTasksDashboardUseCaseService,
+    UpdateTaskUseCaseService
   ],
 })
 export class AppModule { }
