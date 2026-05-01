@@ -37,11 +37,13 @@ describe('ChangeTaskStatusUseCaseService', () => {
         {
           provide: TasksHistoriesRepository,
           useValue: mockTasksHistoriesRepository,
-        }
+        },
       ],
     }).compile();
 
-    service = module.get<ChangeTaskStatusUseCaseService>(ChangeTaskStatusUseCaseService);
+    service = module.get<ChangeTaskStatusUseCaseService>(
+      ChangeTaskStatusUseCaseService,
+    );
     tasksRepository = module.get<TasksRepository>(TasksRepository);
   });
 

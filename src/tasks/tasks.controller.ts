@@ -13,7 +13,7 @@ export class TasksController {
     private readonly getKanbanUseCaseService: GetKanbanUseCaseService,
     private readonly getTasksDashboardUseCaseService: GetTasksDashboardUseCaseService,
     private readonly changeTaskStatusUseCaseService: ChangeTaskStatusUseCaseService,
-  ) { }
+  ) {}
   @Post()
   createTask(@Body() { title, description }: CreateTaskDto) {
     return this.createTasksUseCaseService.execute({ title, description });

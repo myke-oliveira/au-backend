@@ -22,7 +22,10 @@ import { TasksController } from './tasks/tasks.controller';
     GetKanbanUseCaseService,
     GetTasksDashboardUseCaseService,
     ChangeTaskStatusUseCaseService,
-    { provide: TasksHistoriesRepository, useClass: TasksHistoriesRepositoryInMemory },
+    {
+      provide: TasksHistoriesRepository,
+      useClass: TasksHistoriesRepositoryInMemory,
+    },
   ],
 })
-export class AppModule { }
+export class AppModule {}

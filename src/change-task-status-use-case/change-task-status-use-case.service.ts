@@ -5,12 +5,15 @@ import { Task } from '../tasks/task';
 
 @Injectable()
 export class ChangeTaskStatusUseCaseService {
-  constructor(private readonly tasksRepository: TasksRepository, private readonly taskHistoryRepository: TasksHistoriesRepository) { }
+  constructor(
+    private readonly tasksRepository: TasksRepository,
+    private readonly taskHistoryRepository: TasksHistoriesRepository,
+  ) {}
   async execute({
     id,
     status,
-    comment
-  }: Partial<Task> & { id: string, comment?: string }): Promise<Task> {
+    comment,
+  }: Partial<Task> & { id: string; comment?: string }): Promise<Task> {
     const existingTask = await this.tasksRepository.findOne(id);
 
     if (!existingTask) {
@@ -22,7 +25,8 @@ export class ChangeTaskStatusUseCaseService {
         taskId: id,
         fromStatus: existingTask.status,
         toStatus: status,
-        comment: comment ?? `Status changed from ${existingTask.status} to ${status}`,
+        comment:
+          comment ?? `Status changed from ${existingTask.status} to ${status}`,
         timestamp: new Date(),
       });
     }
