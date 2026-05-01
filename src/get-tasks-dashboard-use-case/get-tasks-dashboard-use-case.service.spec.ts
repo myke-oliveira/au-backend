@@ -1,0 +1,247 @@
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { Test, TestingModule } from '@nestjs/testing';
+import { TasksRepository } from '../repositories/tasks-repository';
+import { Task } from '../tasks/task';
+import { GetTasksDashboardUseCaseService } from './get-tasks-dashboard-use-case.service';
+
+describe('GetTasksDashboardUseCaseService', () => {
+  let service: GetTasksDashboardUseCaseService;
+  let tasksRepository: TasksRepository;
+
+  beforeEach(async () => {
+    const mockTasksRepository = {
+      create: jest.fn(),
+      findOne: jest.fn(),
+      findMany: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+    };
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        GetTasksDashboardUseCaseService,
+        {
+          provide: TasksRepository,
+          useValue: mockTasksRepository,
+        },
+      ],
+    }).compile();
+
+    service = module.get<GetTasksDashboardUseCaseService>(GetTasksDashboardUseCaseService);
+    tasksRepository = module.get<TasksRepository>(TasksRepository);
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
+    expect(tasksRepository).toBeDefined();
+    expect(service.execute).toBeDefined();
+    expect(typeof service.execute).toBe('function');
+  });
+
+  describe('execute', () => {
+    it('should return dashboard with zeros when no tasks exist', async () => {
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce([]);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(0);
+      expect(result.todo).toBe(0);
+      expect(result['in-progress']).toBe(0);
+      expect(result.done).toBe(0);
+      expect(result.concludedPercentage).toBe(0);
+    });
+
+    it('should count tasks correctly by status', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'in-progress' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(3);
+      expect(result.todo).toBe(1);
+      expect(result['in-progress']).toBe(1);
+      expect(result.done).toBe(1);
+    });
+
+    it('should calculate concluded percentage correctly', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'done' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(4);
+      expect(result.done).toBe(2);
+      expect(result.concludedPercentage).toBe(50);
+    });
+
+    it('should return 100% concluded when all tasks are done', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'done' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(3);
+      expect(result.done).toBe(3);
+      expect(result.concludedPercentage).toBe(100);
+    });
+
+    it('should return 0% concluded when no tasks are done', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'in-progress' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.done).toBe(0);
+      expect(result.concludedPercentage).toBe(0);
+    });
+
+    it('should handle mixed task statuses with proper counting', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'todo' },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'in-progress' },
+        { id: '5', title: 'Task 5', description: 'Desc 5', status: 'in-progress' },
+        { id: '6', title: 'Task 6', description: 'Desc 6', status: 'done' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(6);
+      expect(result.todo).toBe(3);
+      expect(result['in-progress']).toBe(2);
+      expect(result.done).toBe(1);
+      expect(result.concludedPercentage).toBeCloseTo(16.67, 1);
+    });
+
+    it('should call tasksRepository.findMany with empty filter object', async () => {
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce([]);
+
+      await service.execute();
+
+      expect(tasksRepository.findMany).toHaveBeenCalledWith({});
+      expect(tasksRepository.findMany).toHaveBeenCalledTimes(1);
+    });
+
+    it('should throw an error if tasksRepository.findMany fails', async () => {
+      const error = new Error('Database error');
+      jest.spyOn(tasksRepository, 'findMany').mockRejectedValueOnce(error);
+
+      await expect(service.execute()).rejects.toThrow('Database error');
+    });
+
+    it('should return dashboard object with all required properties', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result).toHaveProperty('total');
+      expect(result).toHaveProperty('todo');
+      expect(result).toHaveProperty('in-progress');
+      expect(result).toHaveProperty('done');
+      expect(result).toHaveProperty('concludedPercentage');
+    });
+
+    it('should have correct data types for dashboard properties', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(typeof result.total).toBe('number');
+      expect(typeof result.todo).toBe('number');
+      expect(typeof result['in-progress']).toBe('number');
+      expect(typeof result.done).toBe('number');
+      expect(typeof result.concludedPercentage).toBe('number');
+    });
+
+    it('should handle percentage calculation with decimal values', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'todo' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(3);
+      expect(result.done).toBe(1);
+      expect(result.concludedPercentage).toBeCloseTo(33.33, 1);
+    });
+
+    it('should handle multiple consecutive dashboard queries', async () => {
+      const mockTasks1: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'done' },
+      ];
+
+      const mockTasks2: Task[] = [
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'todo' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'done' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany')
+        .mockResolvedValueOnce(mockTasks1)
+        .mockResolvedValueOnce(mockTasks2);
+
+      const result1 = await service.execute();
+      const result2 = await service.execute();
+
+      expect(result1.total).toBe(1);
+      expect(result1.concludedPercentage).toBe(100);
+      expect(result2.total).toBe(2);
+      expect(result2.concludedPercentage).toBe(50);
+      expect(tasksRepository.findMany).toHaveBeenCalledTimes(2);
+    });
+
+    it('should correctly sum tasks with one status having multiple items', async () => {
+      const mockTasks: Task[] = [
+        { id: '1', title: 'Task 1', description: 'Desc 1', status: 'in-progress' },
+        { id: '2', title: 'Task 2', description: 'Desc 2', status: 'in-progress' },
+        { id: '3', title: 'Task 3', description: 'Desc 3', status: 'in-progress' },
+        { id: '4', title: 'Task 4', description: 'Desc 4', status: 'in-progress' },
+        { id: '5', title: 'Task 5', description: 'Desc 5', status: 'in-progress' },
+      ];
+
+      jest.spyOn(tasksRepository, 'findMany').mockResolvedValueOnce(mockTasks);
+
+      const result = await service.execute();
+
+      expect(result.total).toBe(5);
+      expect(result.todo).toBe(0);
+      expect(result['in-progress']).toBe(5);
+      expect(result.done).toBe(0);
+      expect(result.concludedPercentage).toBe(0);
+    });
+  });
+});
