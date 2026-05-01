@@ -5,27 +5,27 @@ import { CreateTaskDto } from './create-task.dto';
 
 @Controller('tasks')
 export class TasksController {
-    constructor(
-        private readonly createTasksUseCaseService: CreateTasksUseCaseService,
-        private readonly getKanbanUseCaseService: GetKanbanUseCaseService
-    ) { }
-    @Post()
-    createTask(@Body() { title, description }: CreateTaskDto) {
-        return this.createTasksUseCaseService.execute({ title, description });
-    }
+  constructor(
+    private readonly createTasksUseCaseService: CreateTasksUseCaseService,
+    private readonly getKanbanUseCaseService: GetKanbanUseCaseService
+  ) { }
+  @Post()
+  createTask(@Body() { title, description }: CreateTaskDto) {
+    return this.createTasksUseCaseService.execute({ title, description });
+  }
 
-    @Get('kanban')
-    getKanbanBoard() {
-        return this.getKanbanUseCaseService.execute();
-    }
+  @Get('kanban')
+  getKanbanBoard() {
+    return this.getKanbanUseCaseService.execute();
+  }
 
-    @Get('dashboard')
-    getDashboard() {
-        return 'This action returns the dashboard';
-    }
+  @Get('dashboard')
+  getDashboard() {
+    return 'This action returns the dashboard';
+  }
 
-    @Patch(':id')
-    updateTask() {
-        return 'This action updates a task';
-    }
+  @Patch(':id')
+  updateTask() {
+    return 'This action updates a task';
+  }
 }
