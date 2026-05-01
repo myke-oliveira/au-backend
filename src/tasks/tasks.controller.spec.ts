@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CreateTasksUseCaseService } from '../create-tasks-use-case/create-tasks-use-case.service';
 import { GetKanbanUseCaseService } from '../get-kanban-use-case/get-kanban-use-case.service';
