@@ -9,6 +9,7 @@ import { TasksHistoriesRepositoryInMemory } from './repositories/tasks-histories
 import { TasksHistoriesRepository } from './repositories/tasks-histories-repositoy';
 import { TasksRepository } from './repositories/tasks-repository';
 import { TasksRepositoryInMemory } from './repositories/tasks-repository-in-memory';
+import { ShowTaskHistoryUseCaseService } from './show-task-history-use-case/show-task-history-use-case.service';
 import { TasksController } from './tasks/tasks.controller';
 
 @Module({
@@ -26,6 +27,7 @@ import { TasksController } from './tasks/tasks.controller';
       provide: TasksHistoriesRepository,
       useClass: TasksHistoriesRepositoryInMemory,
     },
+    ShowTaskHistoryUseCaseService
   ],
 })
-export class AppModule {}
+export class AppModule { }

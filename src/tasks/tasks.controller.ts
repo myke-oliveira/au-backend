@@ -3,6 +3,7 @@ import { ChangeTaskStatusUseCaseService } from '../change-task-status-use-case/c
 import { CreateTasksUseCaseService } from '../create-tasks-use-case/create-tasks-use-case.service';
 import { GetKanbanUseCaseService } from '../get-kanban-use-case/get-kanban-use-case.service';
 import { GetTasksDashboardUseCaseService } from '../get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
+import { ShowTaskHistoryUseCaseService } from '../show-task-history-use-case/show-task-history-use-case.service';
 import { CreateTaskDto } from './create-task.dto';
 import { UpdateTaskDto } from './update-task.dto';
 
@@ -13,7 +14,8 @@ export class TasksController {
     private readonly getKanbanUseCaseService: GetKanbanUseCaseService,
     private readonly getTasksDashboardUseCaseService: GetTasksDashboardUseCaseService,
     private readonly changeTaskStatusUseCaseService: ChangeTaskStatusUseCaseService,
-  ) {}
+    private readonly showTaskHistoryUseCaseService: ShowTaskHistoryUseCaseService,
+  ) { }
   @Post()
   createTask(@Body() { title, description }: CreateTaskDto) {
     return this.createTasksUseCaseService.execute({ title, description });
@@ -40,5 +42,10 @@ export class TasksController {
       description,
       status,
     });
+  }
+
+  @Get('history')
+  getTaskHistory() {
+    return this.showTaskHistoryUseCaseService.execute();
   }
 }
