@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
-import { TasksRepository } from '../repositories/tasks-repository';
+import { TasksHistoriesRepository } from '../../repositories/tasks-histories-repositoy';
+import { TasksRepository } from '../../repositories/tasks-repository';
 import { ShowTaskHistoryUseCaseService } from './show-task-history-use-case.service';
 
 describe('ShowTaskHistoryUseCaseService', () => {

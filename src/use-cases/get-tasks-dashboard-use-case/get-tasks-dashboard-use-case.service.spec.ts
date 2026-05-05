@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { TasksRepository } from '../repositories/tasks-repository';
-import { Task } from '../tasks/task';
-import { TaskStatus } from '../tasks/task-status';
+import { TasksRepository } from '../../repositories/tasks-repository';
+import { Task } from '../../tasks/task';
+import { TaskStatus } from '../../tasks/task-status';
 import { GetTasksDashboardUseCaseService } from './get-tasks-dashboard-use-case.service';
 
 describe('GetTasksDashboardUseCaseService', () => {
@@ -48,9 +48,9 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(0);
-      expect(result.todo).toBe(0);
-      expect(result['in-progress']).toBe(0);
-      expect(result.done).toBe(0);
+      expect(result.TODO).toBe(0);
+      expect(result.IN_PROGRESS).toBe(0);
+      expect(result.DONE).toBe(0);
       expect(result.concludedPercentage).toBe(0);
     });
 
@@ -81,9 +81,9 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(3);
-      expect(result.todo).toBe(1);
-      expect(result['in-progress']).toBe(1);
-      expect(result.done).toBe(1);
+      expect(result.TODO).toBe(1);
+      expect(result['IN_PROGRESS']).toBe(1);
+      expect(result.DONE).toBe(1);
     });
 
     it('should calculate concluded percentage correctly', async () => {
@@ -119,11 +119,11 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(4);
-      expect(result.done).toBe(2);
+      expect(result.DONE).toBe(2);
       expect(result.concludedPercentage).toBe(50);
     });
 
-    it('should return 100% concluded when all tasks are done', async () => {
+    it('should return 100% concluded when all tasks are DONE', async () => {
       const mockTasks: Task[] = [
         {
           id: '1',
@@ -150,11 +150,11 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(3);
-      expect(result.done).toBe(3);
+      expect(result.DONE).toBe(3);
       expect(result.concludedPercentage).toBe(100);
     });
 
-    it('should return 0% concluded when no tasks are done', async () => {
+    it('should return 0% concluded when no tasks are DONE', async () => {
       const mockTasks: Task[] = [
         {
           id: '1',
@@ -174,7 +174,7 @@ describe('GetTasksDashboardUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result.done).toBe(0);
+      expect(result.DONE).toBe(0);
       expect(result.concludedPercentage).toBe(0);
     });
 
@@ -223,9 +223,9 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(6);
-      expect(result.todo).toBe(3);
-      expect(result['in-progress']).toBe(2);
-      expect(result.done).toBe(1);
+      expect(result.TODO).toBe(3);
+      expect(result['IN_PROGRESS']).toBe(2);
+      expect(result.DONE).toBe(1);
       expect(result.concludedPercentage).toBeCloseTo(16.67, 1);
     });
 
@@ -260,9 +260,9 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result).toHaveProperty('total');
-      expect(result).toHaveProperty('todo');
-      expect(result).toHaveProperty('in-progress');
-      expect(result).toHaveProperty('done');
+      expect(result).toHaveProperty('TODO');
+      expect(result).toHaveProperty('IN_PROGRESS');
+      expect(result).toHaveProperty('DONE');
       expect(result).toHaveProperty('concludedPercentage');
     });
 
@@ -281,9 +281,9 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(typeof result.total).toBe('number');
-      expect(typeof result.todo).toBe('number');
-      expect(typeof result['in-progress']).toBe('number');
-      expect(typeof result.done).toBe('number');
+      expect(typeof result.TODO).toBe('number');
+      expect(typeof result['IN_PROGRESS']).toBe('number');
+      expect(typeof result.DONE).toBe('number');
       expect(typeof result.concludedPercentage).toBe('number');
     });
 
@@ -314,7 +314,7 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(3);
-      expect(result.done).toBe(1);
+      expect(result.DONE).toBe(1);
       expect(result.concludedPercentage).toBeCloseTo(33.33, 1);
     });
 
@@ -397,9 +397,9 @@ describe('GetTasksDashboardUseCaseService', () => {
       const result = await service.execute();
 
       expect(result.total).toBe(5);
-      expect(result.todo).toBe(0);
-      expect(result['in-progress']).toBe(5);
-      expect(result.done).toBe(0);
+      expect(result.TODO).toBe(0);
+      expect(result['IN_PROGRESS']).toBe(5);
+      expect(result.DONE).toBe(0);
       expect(result.concludedPercentage).toBe(0);
     });
   });

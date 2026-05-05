@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { TasksRepository } from '../repositories/tasks-repository';
-import { TaskStatus } from '../tasks/task-status';
+import { TasksRepository } from '../../repositories/tasks-repository';
+import { TaskStatus } from '../../tasks/task-status';
 
 @Injectable()
 export class GetKanbanUseCaseService {
-  constructor(private readonly tasksRepository: TasksRepository) {}
+  constructor(private readonly tasksRepository: TasksRepository) { }
 
   async execute() {
     // This is where you would implement the logic to get the kanban board data

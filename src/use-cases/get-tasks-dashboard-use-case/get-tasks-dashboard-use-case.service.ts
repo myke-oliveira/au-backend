@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { TasksRepository } from '../repositories/tasks-repository';
+import { TasksRepository } from '../../repositories/tasks-repository';
 
 @Injectable()
 export class GetTasksDashboardUseCaseService {
@@ -8,24 +8,24 @@ export class GetTasksDashboardUseCaseService {
     const tasks = await this.tasksRepository.findMany({});
     const dashboard = {
       total: tasks.length,
-      todo: 0,
-      'in-progress': 0,
-      done: 0,
+      TODO: 0,
+      IN_PROGRESS: 0,
+      DONE: 0,
       concludedPercentage: 0,
     };
 
     tasks.forEach((task) => {
       if (task.status === 'TODO') {
-        dashboard.todo += 1;
+        dashboard.TODO += 1;
       } else if (task.status === 'IN_PROGRESS') {
-        dashboard['in-progress'] += 1;
+        dashboard.IN_PROGRESS += 1;
       } else if (task.status === 'DONE') {
-        dashboard.done += 1;
+        dashboard.DONE += 1;
       }
     });
 
     dashboard['concludedPercentage'] =
-      dashboard.total > 0 ? (dashboard.done / dashboard.total) * 100 : 0;
+      dashboard.total > 0 ? (dashboard.DONE / dashboard.total) * 100 : 0;
 
     return dashboard;
   }

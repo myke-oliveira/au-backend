@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
-import { TasksRepository } from '../repositories/tasks-repository';
+import { TasksHistoriesRepository } from '../../repositories/tasks-histories-repositoy';
+import { TasksRepository } from '../../repositories/tasks-repository';
 
 @Injectable()
 export class ShowTaskHistoryUseCaseService {

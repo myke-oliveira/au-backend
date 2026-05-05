@@ -1,7 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
-import { TasksRepository } from '../repositories/tasks-repository';
-import { Task } from '../tasks/task';
+import { TaskStatus } from '@prisma/client';
+import { TasksHistoriesRepository } from '../../repositories/tasks-histories-repositoy';
+import { TasksRepository } from '../../repositories/tasks-repository';
+import { Task } from '../../tasks/task';
 
 @Injectable()
 export class ChangeTaskStatusUseCaseService {
@@ -15,6 +16,10 @@ export class ChangeTaskStatusUseCaseService {
     comment,
   }: Partial<Task> & { id: string; comment?: string }): Promise<Task> {
     const existingTask = await this.tasksRepository.findOne(id);
+
+    if (status && !Object.values(TaskStatus).includes(status as TaskStatus)) {
+      throw new NotFoundException('Invalid task status');
+    }
 
     if (!existingTask) {
       throw new NotFoundException('Task not found');

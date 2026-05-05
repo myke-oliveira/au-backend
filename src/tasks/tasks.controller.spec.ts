@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { ChangeTaskStatusUseCaseService } from '../change-task-status-use-case/change-task-status-use-case.service';
-import { CreateTasksUseCaseService } from '../create-tasks-use-case/create-tasks-use-case.service';
-import { GetKanbanUseCaseService } from '../get-kanban-use-case/get-kanban-use-case.service';
-import { GetTasksDashboardUseCaseService } from '../get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
-import { ShowTaskHistoryUseCaseService } from '../show-task-history-use-case/show-task-history-use-case.service';
+import { ChangeTaskStatusUseCaseService } from '../use-cases/change-task-status-use-case/change-task-status-use-case.service';
+import { CreateTasksUseCaseService } from '../use-cases/create-tasks-use-case/create-tasks-use-case.service';
+import { GetKanbanUseCaseService } from '../use-cases/get-kanban-use-case/get-kanban-use-case.service';
+import { GetTasksDashboardUseCaseService } from '../use-cases/get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
+import { ShowTaskHistoryUseCaseService } from '../use-cases/show-task-history-use-case/show-task-history-use-case.service';
 import { TaskStatus } from './task-status';
 import { TasksController } from './tasks.controller';
 
@@ -104,7 +104,7 @@ describe('TasksController', () => {
 
   describe('getKanbanBoard', () => {
     it('should call getKanbanUseCaseService.execute', async () => {
-      const mockKanbanBoard = { todo: [], 'in-progress': [], done: [] };
+      const mockKanbanBoard = { TODO: [], 'IN_PROGRESS': [], DONE: [] };
       jest
         .spyOn(getKanbanUseCaseService, 'execute')
         .mockResolvedValueOnce(mockKanbanBoard);
@@ -116,11 +116,11 @@ describe('TasksController', () => {
 
     it('should return the kanban board data', async () => {
       const mockKanbanBoard = {
-        todo: [
-          { id: '1', title: 'Task 1', description: 'Desc 1', status: 'todo' },
+        TODO: [
+          { id: '1', title: 'Task 1', description: 'Desc 1', status: 'TODO' },
         ],
-        'in-progress': [],
-        done: [],
+        'IN_PROGRESS': [],
+        DONE: [],
       };
       jest
         .spyOn(getKanbanUseCaseService, 'execute')
@@ -136,9 +136,9 @@ describe('TasksController', () => {
     it('should call getTasksDashboardUseCaseService.execute', async () => {
       const mockDashboard = {
         total: 0,
-        todo: 0,
-        'in-progress': 0,
-        done: 0,
+        TODO: 0,
+        'IN_PROGRESS': 0,
+        DONE: 0,
         concludedPercentage: 0,
       };
       jest
@@ -153,9 +153,9 @@ describe('TasksController', () => {
     it('should return the dashboard data', async () => {
       const mockDashboard = {
         total: 5,
-        todo: 2,
-        'in-progress': 2,
-        done: 1,
+        TODO: 2,
+        'IN_PROGRESS': 2,
+        DONE: 1,
         concludedPercentage: 20,
       };
       jest

@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { TasksRepository } from '../repositories/tasks-repository';
-import { Task } from '../tasks/task';
-import { TaskStatus } from '../tasks/task-status';
+import { TasksRepository } from '../../repositories/tasks-repository';
+import { Task } from '../../tasks/task';
+import { TaskStatus } from '../../tasks/task-status';
 import { GetKanbanUseCaseService } from './get-kanban-use-case.service';
 
 describe('GetKanbanUseCaseService', () => {
@@ -45,7 +45,7 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result).toEqual({ done: [], 'in-progress': [], todo: [] });
+      expect(result).toEqual({ DONE: [], 'IN_PROGRESS': [], TODO: [] });
       expect(tasksRepository.findMany).toHaveBeenCalledWith({});
     });
 
@@ -75,12 +75,12 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result).toHaveProperty('todo');
-      expect(result).toHaveProperty('in-progress');
-      expect(result).toHaveProperty('done');
-      expect(result['todo']).toHaveLength(1);
-      expect(result['in-progress']).toHaveLength(1);
-      expect(result['done']).toHaveLength(1);
+      expect(result).toHaveProperty('TODO');
+      expect(result).toHaveProperty('IN_PROGRESS');
+      expect(result).toHaveProperty('DONE');
+      expect(result['TODO']).toHaveLength(1);
+      expect(result['IN_PROGRESS']).toHaveLength(1);
+      expect(result['DONE']).toHaveLength(1);
     });
 
     it('should group multiple tasks with the same status', async () => {
@@ -109,8 +109,8 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result['todo']).toHaveLength(3);
-      expect(result['todo']).toEqual(mockTasks);
+      expect(result['TODO']).toHaveLength(3);
+      expect(result['TODO']).toEqual(mockTasks);
     });
 
     it('should return tasks with all their properties', async () => {
@@ -125,11 +125,11 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result['in-progress'][0]).toEqual(mockTask);
-      expect(result['in-progress'][0].id).toBe(mockTask.id);
-      expect(result['in-progress'][0].title).toBe(mockTask.title);
-      expect(result['in-progress'][0].description).toBe(mockTask.description);
-      expect(result['in-progress'][0].status).toBe(mockTask.status);
+      expect(result['IN_PROGRESS'][0]).toEqual(mockTask);
+      expect(result['IN_PROGRESS'][0].id).toBe(mockTask.id);
+      expect(result['IN_PROGRESS'][0].title).toBe(mockTask.title);
+      expect(result['IN_PROGRESS'][0].description).toBe(mockTask.description);
+      expect(result['IN_PROGRESS'][0].status).toBe(mockTask.status);
     });
 
     it('should handle tasks with mixed statuses', async () => {
@@ -176,9 +176,9 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result['todo']).toHaveLength(2);
-      expect(result['in-progress']).toHaveLength(1);
-      expect(result['done']).toHaveLength(3);
+      expect(result['TODO']).toHaveLength(2);
+      expect(result['IN_PROGRESS']).toHaveLength(1);
+      expect(result['DONE']).toHaveLength(3);
     });
 
     it('should call tasksRepository.findMany with empty filter object', async () => {
@@ -242,9 +242,9 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result['todo'][0].id).toBe('1');
-      expect(result['todo'][1].id).toBe('2');
-      expect(result['todo'][2].id).toBe('3');
+      expect(result['TODO'][0].id).toBe('1');
+      expect(result['TODO'][1].id).toBe('2');
+      expect(result['TODO'][2].id).toBe('3');
     });
 
     it('should handle multiple consecutive kanban queries', async () => {
@@ -274,8 +274,8 @@ describe('GetKanbanUseCaseService', () => {
       const result1 = await service.execute();
       const result2 = await service.execute();
 
-      expect(result1).toHaveProperty('todo');
-      expect(result2).toHaveProperty('done');
+      expect(result1).toHaveProperty('TODO');
+      expect(result2).toHaveProperty('DONE');
       expect(tasksRepository.findMany).toHaveBeenCalledTimes(2);
     });
   });

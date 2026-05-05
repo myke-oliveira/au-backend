@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
-import { TasksRepository } from '../repositories/tasks-repository';
-import { Task } from '../tasks/task';
-import { TaskStatus } from '../tasks/task-status';
+import { TasksHistoriesRepository } from '../../repositories/tasks-histories-repositoy';
+import { TasksRepository } from '../../repositories/tasks-repository';
+import { Task } from '../../tasks/task';
+import { TaskStatus } from '../../tasks/task-status';
 import { ChangeTaskStatusUseCaseService } from './change-task-status-use-case.service';
 
 describe('ChangeTaskStatusUseCaseService', () => {
@@ -396,7 +396,7 @@ describe('ChangeTaskStatusUseCaseService', () => {
         status: TaskStatus.DONE,
       });
 
-      expect(result.status).toBe('done');
+      expect(result.status).toBe('DONE');
     });
 
     it('should not include id in the update object passed to repository', async () => {

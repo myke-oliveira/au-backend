@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { TasksRepository } from '../repositories/tasks-repository';
-import { Task } from '../tasks/task';
-import { TaskStatus } from '../tasks/task-status';
+import { TasksRepository } from '../../repositories/tasks-repository';
+import { Task } from '../../tasks/task';
+import { TaskStatus } from '../../tasks/task-status';
 import { CreateTasksUseCaseService } from './create-tasks-use-case.service';
 
 describe('CreateTasksUseCaseService', () => {
@@ -104,7 +104,7 @@ describe('CreateTasksUseCaseService', () => {
       expect(typeof result.id).toBe('string');
     });
 
-    it('should return a task with status "todo"', async () => {
+    it('should return a task with status "TODO"', async () => {
       const input = {
         title: 'Status Test',
         description: 'Check status',
