@@ -8,7 +8,6 @@ export class TasksRepositoryPrisma implements TasksRepository {
 
   constructor(private readonly prismaService: PrismaClient) { }
   async create(task: Task): Promise<Task> {
-    console.log("Creating task", task);
     return (await this.prismaService.task.create({ data: task as any })) as unknown as Task;
   }
 
@@ -17,7 +16,6 @@ export class TasksRepositoryPrisma implements TasksRepository {
   }
 
   async findMany(filter: any): Promise<Task[]> {
-    console.log("filter", filter);
     return (await this.prismaService.task.findMany({ where: filter })) as unknown as Task[];
   }
 

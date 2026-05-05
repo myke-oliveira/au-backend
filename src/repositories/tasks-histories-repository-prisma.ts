@@ -9,7 +9,6 @@ export class TasksHistoriesRepositoryPrisma implements TasksHistoriesRepository 
   constructor(private readonly prismaService: PrismaClient) { }
 
   async create(taskHistory: TaskHistory): Promise<TaskHistory> {
-    console.log(this.prismaService)
     return this.prismaService.taskHistory.create({ data: taskHistory as any }) as unknown as TaskHistory;
   }
 
