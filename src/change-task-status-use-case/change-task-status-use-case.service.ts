@@ -8,7 +8,7 @@ export class ChangeTaskStatusUseCaseService {
   constructor(
     private readonly tasksRepository: TasksRepository,
     private readonly taskHistoryRepository: TasksHistoriesRepository,
-  ) {}
+  ) { }
   async execute({
     id,
     status,
@@ -27,7 +27,7 @@ export class ChangeTaskStatusUseCaseService {
         toStatus: status,
         comment:
           comment ?? `Status changed from ${existingTask.status} to ${status}`,
-        timestamp: new Date(),
+        createdAt: new Date(),
       });
     }
     const updatedTask: Partial<Task> = {

@@ -3,5 +3,5 @@ export class TaskHistory {
   fromStatus!: string;
   toStatus!: string;
   comment?: string;
-  timestamp!: Date;
+  createdAt!: Date;
 }
