@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
@@ -17,7 +17,7 @@ export class ChangeTaskStatusUseCaseService {
     const existingTask = await this.tasksRepository.findOne(id);
 
     if (!existingTask) {
-      throw new Error('Task not found');
+      throw new NotFoundException('Task not found');
     }
 
     if (status && status !== existingTask.status) {
