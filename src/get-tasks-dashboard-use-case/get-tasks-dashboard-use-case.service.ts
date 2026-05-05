@@ -3,7 +3,7 @@ import { TasksRepository } from '../repositories/tasks-repository';
 
 @Injectable()
 export class GetTasksDashboardUseCaseService {
-  constructor(private readonly tasksRepository: TasksRepository) {}
+  constructor(private readonly tasksRepository: TasksRepository) { }
   async execute() {
     const tasks = await this.tasksRepository.findMany({});
     const dashboard = {
@@ -15,11 +15,11 @@ export class GetTasksDashboardUseCaseService {
     };
 
     tasks.forEach((task) => {
-      if (task.status === 'todo') {
+      if (task.status === 'TODO') {
         dashboard.todo += 1;
-      } else if (task.status === 'in-progress') {
+      } else if (task.status === 'IN_PROGRESS') {
         dashboard['in-progress'] += 1;
-      } else if (task.status === 'done') {
+      } else if (task.status === 'DONE') {
         dashboard.done += 1;
       }
     });
