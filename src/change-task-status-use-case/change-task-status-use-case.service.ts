@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { TasksHistoriesRepository } from '../repositories/tasks-histories-repositoy';
 import { TasksRepository } from '../repositories/tasks-repository';
 import { Task } from '../tasks/task';
@@ -8,7 +8,7 @@ export class ChangeTaskStatusUseCaseService {
   constructor(
     private readonly tasksRepository: TasksRepository,
     private readonly taskHistoryRepository: TasksHistoriesRepository,
-  ) {}
+  ) { }
   async execute({
     id,
     status,
@@ -17,7 +17,7 @@ export class ChangeTaskStatusUseCaseService {
     const existingTask = await this.tasksRepository.findOne(id);
 
     if (!existingTask) {
-      throw new Error('Task not found');
+      throw new NotFoundException('Task not found');
     }
 
     if (status && status !== existingTask.status) {
@@ -27,7 +27,7 @@ export class ChangeTaskStatusUseCaseService {
         toStatus: status,
         comment:
           comment ?? `Status changed from ${existingTask.status} to ${status}`,
-        timestamp: new Date(),
+        createdAt: new Date(),
       });
     }
     const updatedTask: Partial<Task> = {
