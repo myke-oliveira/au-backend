@@ -7,10 +7,11 @@ export class NotFoundExceptionFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const status = exception.getStatus();
+    const message = exception.message
 
     response.status(status).json({
       statusCode: status,
-      message: "O recurso que você procura não foi encontrado no servidor.",
+      message,
       error: "Not Found",
       timestamp: new Date().toISOString(),
     });
