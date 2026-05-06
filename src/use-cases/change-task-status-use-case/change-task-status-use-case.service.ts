@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { TaskStatus } from '@prisma/client';
+import { Task } from '../../entities/task';
 import { TasksHistoriesRepository } from '../../repositories/tasks-histories-repositoy';
 import { TasksRepository } from '../../repositories/tasks-repository';
-import { Task } from '../../tasks/task';
 
 @Injectable()
 export class ChangeTaskStatusUseCaseService {

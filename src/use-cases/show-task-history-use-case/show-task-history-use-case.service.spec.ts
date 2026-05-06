@@ -56,4 +56,8 @@ describe('ShowTaskHistoryUseCaseService', () => {
   it('should be defined', () => {
     expect(service).toBeDefined();
   });
+
+  it('should list all task history', () => {
+
+  })
 });

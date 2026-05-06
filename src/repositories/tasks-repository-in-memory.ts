@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Task } from '../tasks/task';
+import { Task } from '../entities/task';
 import { TasksRepository } from './tasks-repository';
 
 @Injectable()

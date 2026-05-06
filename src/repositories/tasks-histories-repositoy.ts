@@ -1,4 +1,4 @@
-import { TaskHistory } from '../tasks/task-history';
+import { TaskHistory } from '../entities/task-history';
 
 export abstract class TasksHistoriesRepository {
   abstract create(task: TaskHistory): Promise<TaskHistory>;

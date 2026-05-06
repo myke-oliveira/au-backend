@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
+import { Task } from "../entities/task";
 import { PrismaClient } from "../generated/prisma/client";
-import { Task } from "../tasks/task";
 import { TasksRepository } from "./tasks-repository";
 
 @Injectable()

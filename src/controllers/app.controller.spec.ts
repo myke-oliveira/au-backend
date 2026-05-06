@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
+import { HealthService } from '../use-cases/health.service';
 import { AppController } from './app.controller';
-import { HealthService } from './health.service';
 
 describe('AppController', () => {
   let appController: AppController;

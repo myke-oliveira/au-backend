@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
+import { TaskStatus } from '../entities/task-status';
 import { ChangeTaskStatusUseCaseService } from '../use-cases/change-task-status-use-case/change-task-status-use-case.service';
 import { CreateTasksUseCaseService } from '../use-cases/create-tasks-use-case/create-tasks-use-case.service';
 import { GetKanbanUseCaseService } from '../use-cases/get-kanban-use-case/get-kanban-use-case.service';
 import { GetTasksDashboardUseCaseService } from '../use-cases/get-tasks-dashboard-use-case/get-tasks-dashboard-use-case.service';
 import { ShowTaskHistoryUseCaseService } from '../use-cases/show-task-history-use-case/show-task-history-use-case.service';
-import { TaskStatus } from './task-status';
 import { TasksController } from './tasks.controller';
 
 describe('TasksController', () => {

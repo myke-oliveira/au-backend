@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Task } from '../../entities/task';
+import { TaskStatus } from '../../entities/task-status';
 import { TasksRepository } from '../../repositories/tasks-repository';
-import { Task } from '../../tasks/task';
-import { TaskStatus } from '../../tasks/task-status';
 import { GetTasksDashboardUseCaseService } from './get-tasks-dashboard-use-case.service';
 
 describe('GetTasksDashboardUseCaseService', () => {

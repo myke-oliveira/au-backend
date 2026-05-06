@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { TaskStatus } from '../../entities/task-status';
 import { TasksRepository } from '../../repositories/tasks-repository';
-import { TaskStatus } from '../../tasks/task-status';
 
 @Injectable()
 export class GetKanbanUseCaseService {

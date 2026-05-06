@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { Task } from '../../entities/task';
 import { TasksRepository } from '../../repositories/tasks-repository';
-import { Task } from '../../tasks/task';
 
 @Injectable()
 export class CreateTasksUseCaseService {

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Task } from '../../entities/task';
+import { TaskStatus } from '../../entities/task-status';
 import { TasksHistoriesRepository } from '../../repositories/tasks-histories-repositoy';
 import { TasksRepository } from '../../repositories/tasks-repository';
-import { Task } from '../../tasks/task';
-import { TaskStatus } from '../../tasks/task-status';
 import { ChangeTaskStatusUseCaseService } from './change-task-status-use-case.service';
 
 describe('ChangeTaskStatusUseCaseService', () => {

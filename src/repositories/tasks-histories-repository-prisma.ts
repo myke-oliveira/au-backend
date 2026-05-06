@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
+import { TaskHistory } from "../entities/task-history";
 import { PrismaClient } from "../generated/prisma/client";
-import { TaskHistory } from "../tasks/task-history";
 import { TasksHistoriesRepository } from "./tasks-histories-repositoy";
 
 @Injectable()

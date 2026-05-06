@@ -1,4 +1,4 @@
-import { Task } from '../tasks/task';
+import { Task } from '../entities/task';
 
 export abstract class TasksRepository {
   abstract create(task: Task): Promise<Task>;
