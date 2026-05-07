@@ -1,0 +1,119 @@
+opencollection: 1.0.0
+info:
+  name: au-fullstack-challenge
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+  environments:
+    - name: local
+      variables:
+        - name: base_url
+          value: http://localhost:3001
+items:
+  - info:
+      name: Create a new Task
+      type: http
+      seq: 2
+    http:
+      method: POST
+      url: '{{base_url}}/tasks'
+      body:
+        type: json
+        data: |-
+          {
+            "title": "Refatorar microserviços de nota fiscal",
+            "description": "Alterar consultas SQL para utilizar Elouquent."
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Dashboard
+      type: http
+      seq: 4
+    http:
+      method: GET
+      url: '{{base_url}}/tasks/dashboard'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Health
+      type: http
+      seq: 1
+    http:
+      method: GET
+      url: '{{base_url}}/health'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: History
+      type: http
+      seq: 6
+    http:
+      method: GET
+      url: '{{base_url}}/tasks/history'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Kanban
+      type: http
+      seq: 3
+    http:
+      method: GET
+      url: '{{base_url}}/tasks/kanban'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Update a task
+      type: http
+      seq: 5
+    http:
+      method: PATCH
+      url: '{{base_url}}/tasks/914d5d29-6034-45c4-9647-d2e13ca18daa'
+      body:
+        type: json
+        data: |-
+          {
+            "status": "DONE"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-05-07T19:50:56.837Z'
+    exportedUsing: Bruno
