@@ -9,6 +9,7 @@ import { ChangeTaskStatusUseCaseService } from './change-task-status-use-case.se
 describe('ChangeTaskStatusUseCaseService', () => {
   let service: ChangeTaskStatusUseCaseService;
   let tasksRepository: TasksRepository;
+  let tasksHistoriesRepository: TasksHistoriesRepository;
 
   beforeEach(async () => {
     const mockTasksRepository = {
@@ -45,11 +46,15 @@ describe('ChangeTaskStatusUseCaseService', () => {
       ChangeTaskStatusUseCaseService,
     );
     tasksRepository = module.get<TasksRepository>(TasksRepository);
+    tasksHistoriesRepository = module.get<TasksHistoriesRepository>(
+      TasksHistoriesRepository,
+    );
   });
 
   it('should be defined', () => {
     expect(service).toBeDefined();
     expect(tasksRepository).toBeDefined();
+    expect(tasksHistoriesRepository).toBeDefined();
     expect(service.execute).toBeDefined();
     expect(typeof service.execute).toBe('function');
   });
@@ -197,6 +202,26 @@ describe('ChangeTaskStatusUseCaseService', () => {
       await expect(service.execute(updateInput)).rejects.toThrow(
         'Task not found',
       );
+    });
+
+    it('should throw an error when status is invalid', async () => {
+      const existingTask: Task = {
+        id: '123',
+        title: 'Task',
+        description: 'Description',
+        status: TaskStatus.TODO,
+      };
+
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
+
+      await expect(
+        service.execute({
+          id: '123',
+          status: 'INVALID_STATUS' as any,
+        }),
+      ).rejects.toThrow('Invalid task status');
     });
 
     it('should call findOne with the task id', async () => {
@@ -397,6 +422,98 @@ describe('ChangeTaskStatusUseCaseService', () => {
       });
 
       expect(result.status).toBe('DONE');
+    });
+
+    it('should create task history with default comment when status changes', async () => {
+      const existingTask: Task = {
+        id: '123',
+        title: 'Task',
+        description: 'Description',
+        status: TaskStatus.TODO,
+      };
+
+      const updatedTask: Task = {
+        ...existingTask,
+        status: TaskStatus.DONE,
+      };
+
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
+      jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
+      jest
+        .spyOn(tasksHistoriesRepository, 'create')
+        .mockResolvedValueOnce({} as any);
+
+      await service.execute({
+        id: '123',
+        status: TaskStatus.DONE,
+      });
+
+      expect(tasksHistoriesRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          taskId: '123',
+          fromStatus: TaskStatus.TODO,
+          toStatus: TaskStatus.DONE,
+          comment: 'Status changed from TODO to DONE',
+          createdAt: expect.any(Date),
+        }),
+      );
+    });
+
+    it('should create task history using provided comment when status changes', async () => {
+      const existingTask: Task = {
+        id: '123',
+        title: 'Task',
+        description: 'Description',
+        status: TaskStatus.TODO,
+      };
+
+      const updatedTask: Task = {
+        ...existingTask,
+        status: TaskStatus.IN_PROGRESS,
+      };
+
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
+      jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(updatedTask);
+      jest
+        .spyOn(tasksHistoriesRepository, 'create')
+        .mockResolvedValueOnce({} as any);
+
+      await service.execute({
+        id: '123',
+        status: TaskStatus.IN_PROGRESS,
+        comment: 'Manual transition',
+      });
+
+      expect(tasksHistoriesRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          comment: 'Manual transition',
+        }),
+      );
+    });
+
+    it('should not create task history when status remains unchanged', async () => {
+      const existingTask: Task = {
+        id: '123',
+        title: 'Task',
+        description: 'Description',
+        status: TaskStatus.TODO,
+      };
+
+      jest
+        .spyOn(tasksRepository, 'findOne')
+        .mockResolvedValueOnce(existingTask);
+      jest.spyOn(tasksRepository, 'update').mockResolvedValueOnce(existingTask);
+
+      await service.execute({
+        id: '123',
+        status: TaskStatus.TODO,
+      });
+
+      expect(tasksHistoriesRepository.create).not.toHaveBeenCalled();
     });
 
     it('should not include id in the update object passed to repository', async () => {
