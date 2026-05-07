@@ -1,5 +1,6 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import "dotenv/config";
 import { AppModule } from './app.module';
 import { NotFoundExceptionFilter } from './not-found.filter';
 
