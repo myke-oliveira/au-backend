@@ -22,17 +22,17 @@ import { ShowTaskHistoryUseCaseService } from './use-cases/show-task-history-use
     GetKanbanUseCaseService,
     {
       provide: TasksRepository,
-      useClass: TasksRepositoryPrisma
+      useClass: TasksRepositoryPrisma,
     },
     GetKanbanUseCaseService,
     GetTasksDashboardUseCaseService,
     ChangeTaskStatusUseCaseService,
     {
       provide: TasksHistoriesRepository,
-      useClass: TasksHistoriesRepositoryPrisma
+      useClass: TasksHistoriesRepositoryPrisma,
     },
     ShowTaskHistoryUseCaseService,
-    PrismaClient
+    PrismaClient,
   ],
 })
-export class AppModule { }
+export class AppModule {}

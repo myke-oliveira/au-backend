@@ -58,7 +58,7 @@ describe('TasksController', () => {
         {
           provide: ShowTaskHistoryUseCaseService,
           useValue: mockShowTaskHistoryUseCaseService,
-        }
+        },
       ],
     }).compile();
 
@@ -104,7 +104,7 @@ describe('TasksController', () => {
 
   describe('getKanbanBoard', () => {
     it('should call getKanbanUseCaseService.execute', async () => {
-      const mockKanbanBoard = { TODO: [], 'IN_PROGRESS': [], DONE: [] };
+      const mockKanbanBoard = { TODO: [], IN_PROGRESS: [], DONE: [] };
       jest
         .spyOn(getKanbanUseCaseService, 'execute')
         .mockResolvedValueOnce(mockKanbanBoard);
@@ -119,7 +119,7 @@ describe('TasksController', () => {
         TODO: [
           { id: '1', title: 'Task 1', description: 'Desc 1', status: 'TODO' },
         ],
-        'IN_PROGRESS': [],
+        IN_PROGRESS: [],
         DONE: [],
       };
       jest
@@ -137,7 +137,7 @@ describe('TasksController', () => {
       const mockDashboard = {
         total: 0,
         TODO: 0,
-        'IN_PROGRESS': 0,
+        IN_PROGRESS: 0,
         DONE: 0,
         concludedPercentage: 0,
       };
@@ -154,7 +154,7 @@ describe('TasksController', () => {
       const mockDashboard = {
         total: 5,
         TODO: 2,
-        'IN_PROGRESS': 2,
+        IN_PROGRESS: 2,
         DONE: 1,
         concludedPercentage: 20,
       };

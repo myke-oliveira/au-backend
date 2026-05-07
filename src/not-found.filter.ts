@@ -1,4 +1,9 @@
-import { ArgumentsHost, Catch, ExceptionFilter, NotFoundException } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  NotFoundException,
+} from '@nestjs/common';
 import { Response } from 'express';
 
 @Catch(NotFoundException)
@@ -7,12 +12,12 @@ export class NotFoundExceptionFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const status = exception.getStatus();
-    const message = exception.message
+    const message = exception.message;
 
     response.status(status).json({
       statusCode: status,
       message,
-      error: "Not Found",
+      error: 'Not Found',
       timestamp: new Date().toISOString(),
     });
   }

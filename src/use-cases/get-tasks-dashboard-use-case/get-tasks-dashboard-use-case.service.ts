@@ -3,7 +3,7 @@ import { TasksRepository } from '../../repositories/tasks-repository';
 
 @Injectable()
 export class GetTasksDashboardUseCaseService {
-  constructor(private readonly tasksRepository: TasksRepository) { }
+  constructor(private readonly tasksRepository: TasksRepository) {}
   async execute() {
     const tasks = await this.tasksRepository.findMany({});
     const dashboard = {

@@ -3,7 +3,7 @@ import { HealthService } from '../use-cases/health.service';
 
 @Controller()
 export class AppController {
-  constructor(private readonly healthService: HealthService) { }
+  constructor(private readonly healthService: HealthService) {}
 
   @Get('health')
   getHealthStatus() {

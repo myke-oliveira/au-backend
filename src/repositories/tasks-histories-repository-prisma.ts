@@ -1,31 +1,37 @@
-import { Injectable } from "@nestjs/common";
-import { TaskHistory } from "../entities/task-history";
-import { PrismaClient } from "../generated/prisma/client";
-import { TasksHistoriesRepository } from "./tasks-histories-repositoy";
+import { Injectable } from '@nestjs/common';
+import { TaskHistory } from '../entities/task-history';
+import { PrismaClient } from '../generated/prisma/client';
+import { TasksHistoriesRepository } from './tasks-histories-repositoy';
 
 @Injectable()
 export class TasksHistoriesRepositoryPrisma implements TasksHistoriesRepository {
-
-  constructor(private readonly prismaService: PrismaClient) { }
+  constructor(private readonly prismaService: PrismaClient) {}
 
   async create(taskHistory: TaskHistory): Promise<TaskHistory> {
-    return this.prismaService.taskHistory.create({ data: taskHistory as any }) as unknown as TaskHistory;
+    return this.prismaService.taskHistory.create({ data: taskHistory as any });
   }
 
   async findOne(id: string): Promise<TaskHistory | undefined> {
-    return (await this.prismaService.taskHistory.findUnique({ where: { id } })) as unknown as TaskHistory;
+    return (await this.prismaService.taskHistory.findUnique({
+      where: { id },
+    })) as unknown as TaskHistory;
   }
 
   async findMany(filter: any): Promise<TaskHistory[]> {
-    return (await this.prismaService.taskHistory.findMany({ where: filter })) as unknown as TaskHistory[];
+    return await this.prismaService.taskHistory.findMany({ where: filter });
   }
 
-  async update(id: string, taskHistory: Partial<TaskHistory>): Promise<TaskHistory> {
-    return (await this.prismaService.taskHistory.update({ where: { id }, data: taskHistory as any })) as unknown as TaskHistory;
+  async update(
+    id: string,
+    taskHistory: Partial<TaskHistory>,
+  ): Promise<TaskHistory> {
+    return await this.prismaService.taskHistory.update({
+      where: { id },
+      data: taskHistory as any,
+    });
   }
 
   async delete(id: string): Promise<void> {
     this.prismaService.taskHistory.delete({ where: { id } });
   }
-
 }

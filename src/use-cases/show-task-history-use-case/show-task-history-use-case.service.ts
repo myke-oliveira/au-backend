@@ -7,12 +7,14 @@ export class ShowTaskHistoryUseCaseService {
   constructor(
     private readonly tasksHistoriesRepository: TasksHistoriesRepository,
     private readonly tasksRepository: TasksRepository,
-  ) { }
+  ) {}
 
   async execute() {
     const tasksHistories = await this.tasksHistoriesRepository.findMany({});
 
-    const tasksIdsSet = new Set(tasksHistories.map((tasksHistory) => tasksHistory.taskId));
+    const tasksIdsSet = new Set(
+      tasksHistories.map((tasksHistory) => tasksHistory.taskId),
+    );
 
     const tasks = Array.from(tasksIdsSet).map(async (taskId) => {
       return await this.tasksRepository.findOne(taskId);

@@ -45,7 +45,7 @@ describe('GetKanbanUseCaseService', () => {
 
       const result = await service.execute();
 
-      expect(result).toEqual({ DONE: [], 'IN_PROGRESS': [], TODO: [] });
+      expect(result).toEqual({ DONE: [], IN_PROGRESS: [], TODO: [] });
       expect(tasksRepository.findMany).toHaveBeenCalledWith({});
     });
 

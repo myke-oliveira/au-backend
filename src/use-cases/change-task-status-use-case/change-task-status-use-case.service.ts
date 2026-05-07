@@ -9,7 +9,7 @@ export class ChangeTaskStatusUseCaseService {
   constructor(
     private readonly tasksRepository: TasksRepository,
     private readonly taskHistoryRepository: TasksHistoriesRepository,
-  ) { }
+  ) {}
   async execute({
     id,
     status,
@@ -17,7 +17,7 @@ export class ChangeTaskStatusUseCaseService {
   }: Partial<Task> & { id: string; comment?: string }): Promise<Task> {
     const existingTask = await this.tasksRepository.findOne(id);
 
-    if (status && !Object.values(TaskStatus).includes(status as TaskStatus)) {
+    if (status && !Object.values(TaskStatus).includes(status)) {
       throw new NotFoundException('Invalid task status');
     }
 

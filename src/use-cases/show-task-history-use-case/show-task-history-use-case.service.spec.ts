@@ -42,9 +42,13 @@ describe('ShowTaskHistoryUseCaseService', () => {
       ],
     }).compile();
 
-    service = module.get<ShowTaskHistoryUseCaseService>(ShowTaskHistoryUseCaseService);
+    service = module.get<ShowTaskHistoryUseCaseService>(
+      ShowTaskHistoryUseCaseService,
+    );
     tasksRepository = module.get<TasksRepository>(TasksRepository);
-    tasksHistoriesRepository = module.get<TasksHistoriesRepository>(TasksHistoriesRepository);
+    tasksHistoriesRepository = module.get<TasksHistoriesRepository>(
+      TasksHistoriesRepository,
+    );
   });
 
   it('should be defined', () => {
@@ -57,7 +61,9 @@ describe('ShowTaskHistoryUseCaseService', () => {
 
   describe('execute', () => {
     it('should return an empty array when no task history exists', async () => {
-      jest.spyOn(tasksHistoriesRepository, 'findMany').mockResolvedValueOnce([]);
+      jest
+        .spyOn(tasksHistoriesRepository, 'findMany')
+        .mockResolvedValueOnce([]);
 
       const result = await service.execute();
 
@@ -67,10 +73,7 @@ describe('ShowTaskHistoryUseCaseService', () => {
     });
 
     it('should list tasks from unique task ids found in history', async () => {
-      const histories = [
-        { taskId: 'task-1' },
-        { taskId: 'task-2' },
-      ];
+      const histories = [{ taskId: 'task-1' }, { taskId: 'task-2' }];
 
       const task1: Task = {
         id: 'task-1',

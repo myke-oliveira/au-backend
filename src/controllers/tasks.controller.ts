@@ -15,7 +15,7 @@ export class TasksController {
     private readonly getTasksDashboardUseCaseService: GetTasksDashboardUseCaseService,
     private readonly changeTaskStatusUseCaseService: ChangeTaskStatusUseCaseService,
     private readonly showTaskHistoryUseCaseService: ShowTaskHistoryUseCaseService,
-  ) { }
+  ) {}
   @Post()
   createTask(@Body() { title, description }: CreateTaskDto) {
     return this.createTasksUseCaseService.execute({ title, description });
